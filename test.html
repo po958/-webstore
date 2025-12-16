@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevNullx Webstore</title>
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* RESET */
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+
+/* BODY ANIMATION */
+body{
+  background:#0c0f1a;
+  color:#eaeaf0;
+  padding:20px;
+  text-align:center;
+  animation:fadeIn 1.2s ease forwards;
+}
+
+/* KEYFRAMES */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(124,92,255,.6)}
+  70%{box-shadow:0 0 0 12px rgba(124,92,255,0)}
+  100%{box-shadow:0 0 0 0 rgba(124,92,255,0)}
+}
+
+/* TITLE */
+.title{
+  font-size:26px;
+  margin-bottom:25px;
+  color:#7c5cff;
+  animation:slideUp .8s ease;
+}
+
+/* CONTAINER */
+.container{
+  max-width:700px;
+  margin:auto;
+  display:grid;
+  gap:15px;
+}
+
+/* BOX */
+.box{
+  background:#15182b;
+  padding:15px;
+  border-radius:14px;
+  text-align:left;
+  opacity:0;
+  animation:slideUp .8s ease forwards;
+  transition:transform .3s, box-shadow .3s;
+}
+
+/* STAGGER EFFECT */
+.box:nth-child(1){animation-delay:.1s}
+.box:nth-child(2){animation-delay:.2s}
+.box:nth-child(3){animation-delay:.3s}
+.box:nth-child(4){animation-delay:.4s}
+.box:nth-child(5){animation-delay:.5s}
+
+/* HOVER */
+.box:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px rgba(124,92,255,.3);
+}
+
+/* LABEL */
+label{
+  display:block;
+  margin-bottom:6px;
+  font-weight:bold;
+  color:#bdbdff;
+}
+
+/* SELECT */
+select{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  background:#0f1220;
+  color:#fff;
+  cursor:pointer;
+  transition:all .3s;
+}
+
+select:focus{
+  outline:none;
+  box-shadow:0 0 0 2px #7c5cff;
+}
+
+/* NOTE */
+.note{
+  margin:25px 0;
+  color:#aaa;
+  font-size:14px;
+}
+
+/* LINKS */
+.links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+}
+
+/* BUTTONS */
+.btn{
+  padding:12px 18px;
+  border-radius:12px;
+  text-decoration:none;
+  color:#fff;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .3s, box-shadow .3s;
+}
+
+.btn:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+/* COLORS */
+.whatsapp{background:#25D366}
+.group{background:#128C7E}
+.telegram{background:#0088cc}
+
+/* SELECTED TEXT */
+.selected{
+  margin-top:20px;
+  font-size:15px;
+  color:#9aa0ff;
+  animation:fadeIn .5s ease;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="title">Welcome to ✞︎Dev»❦︎✞︎nullx Webstore</h1>
+
+<div class="container">
+
+  <div class="box">
+    <label>Choose bot services:</label>
+    <select class="service">
+      <option value="">-- Select --</option>
+      <option>Bot Deployment (All Countries)</option>
+      <option>Bot files & scripts</option>
+      <option>Deployment tutorials</option>
+      <option>Heroku billing</option>
+      <option>Bot hosting panels</option>
+      <option>VPS server</option>
+    </select>
+  </div>
+
+  <div class="box">
+    <label>Choose VPN services:</label>
+    <select class="service">
+      <option value="">-- Select --</option>
+      <option>HTTP Custom</option>
+      <option>HTTP Injector</option>
+      <option>Dark Tunnel</option>
+      <option>Open files</option>
+      <option>Cloud servers</option>
+      <option>VPN VPS</option>
+    </select>
+  </div>
+
+  <div class="box">
+    <label>Choose Virtual Numbers:</label>
+    <select class="service">
+      <option value="">-- Select --</option>
+      <option>+1 USA</option>
+      <option>+44 UK</option>
+      <option>+234 Nigeria</option>
+      <option>+255 Tanzania</option>
+      <option>+256 Uganda</option>
+      <option>Contact Admin</option>
+    </select>
+  </div>
+
+  <div class="box">
+    <label>Learn Tricks:</label>
+    <select class="service">
+      <option value="">-- Select --</option>
+      <option>Ban WhatsApp account</option>
+      <option>Unban WhatsApp account</option>
+      <option>Mod Premio apps</option>
+      <option>Full-stack Web Development</option>
+    </select>
+  </div>
+
+  <div class="box">
+    <label>Social Media Booster:</label>
+    <select class="service">
+      <option value="">-- Select --</option>
+      <option>Threads account</option>
+      <option>TikTok account</option>
+      <option>WhatsApp Channel reactions</option>
+      <option>Instagram account</option>
+      <option>Facebook account</option>
+      <option>WhatsApp group members</option>
+    </select>
+  </div>
+
+</div>
+
+<div class="selected" id="selectedText">No service selected yet.</div>
+
+<p class="note">We offer services 24/7 — Contact admin below</p>
+
+<div class="links">
+  <a id="whatsappLink" class="btn whatsapp" target="_blank">
+    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+  </a>
+
+  <a href="https://chat.whatsapp.com/EV4qARTKNEh2sgmLqprjqB?mode=hqrt1"
+     target="_blank" class="btn group">
+    <i class="fab fa-whatsapp"></i> WhatsApp Group
+  </a>
+
+  <a href="https://t.me/vpnNul" target="_blank" class="btn telegram">
+    <i class="fab fa-telegram-plane"></i> Telegram Group
+  </a>
+</div>
+
+<script>
+const selects=document.querySelectorAll('.service');
+const output=document.getElementById('selectedText');
+const wa=document.getElementById('whatsappLink');
+
+selects.forEach(s=>{
+  s.addEventListener('change',()=>{
+    s.style.animation='pulse .6s';
+
+    setTimeout(()=>s.style.animation='',600);
+
+    let list=[];
+    selects.forEach(x=>{if(x.value) list.push(x.value)});
+
+    if(list.length){
+      output.textContent='Selected: '+list.join(', ');
+      wa.href='https://wa.me/254732879396?text='+
+      encodeURIComponent(
+        'Hello Admin, I am interested in:\n- '+list.join('\n- ')
+      );
+    }else{
+      output.textContent='No service selected yet.';
+      wa.href='https://wa.me/254732879396';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
